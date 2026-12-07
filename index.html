@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechShop — Інтернет-магазин</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <h1>TechShop</h1>
+      </div>
+      <button type="button" class="cart-btn" id="openCartBtn">
+        <span>🛒 Кошик</span>
+        <span class="badge" id="cartCountBadge">0</span>
+        <span class="divider">|</span>
+        <span id="cartTotalPrice">0.00 грн</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="favorites-zone" id="favoritesZone">
+      <div class="fav-header">
+        <span class="star-icon">⭐</span>
+        <h3>Улюблене</h3>
+      </div>
+      <p class="fav-hint">Перетягніть сюди картку товару</p>
+      <div class="favorites-list" id="favoritesList"></div>
+    </aside>
+
+    <section class="catalog-section">
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Пошук товару (напр. backpack, jacket, gold, ssd)...">
+        </div>
+        <span id="searchResultCount"></span>
+      </div>
+
+      <div id="loader" class="loader">
+        <div class="spinner"></div>
+        <p>Завантаження каталогу...</p>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-overlay hidden" id="cartOverlay">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>🛒 Оформлення замовлення</h2>
+        <button type="button" class="close-btn" id="closeCartBtn">&times;</button>
+      </div>
+
+      <div class="modal-body" id="cartItemsContainer"></div>
+
+      <div class="modal-footer">
+        <div class="total-row">
+          <span>Разом до сплати:</span>
+          <strong><span id="cartTotalSum">0.00</span> грн</strong>
+        </div>
+
+        <form id="checkoutOrderForm" novalidate>
+          <div class="form-row">
+            <label for="clientName">ПІБ покупця</label>
+            <input type="text" id="clientName" name="clientName" placeholder="Петренко Кіра Олександрівна" required>
+            <span class="input-error" id="nameError"></span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="clientPhone">Номер телефону</label>
+              <input type="tel" id="clientPhone" name="clientPhone" placeholder="+38 (097) 123-45-67" required>
+              <span class="input-error" id="phoneError"></span>
+            </div>
+
+            <div class="form-row">
+              <label for="clientEmail">Електронна пошта</label>
+              <input type="email" id="clientEmail" name="clientEmail" placeholder="kira@example.com"
